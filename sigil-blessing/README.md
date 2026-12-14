@@ -110,7 +110,7 @@ These files are original stand-ins, made for this project. They are not copied f
 
 | File | What it is | What to do |
 | --- | --- | --- |
-| `public/audio/ambient-loop.wav` | An original 18-second Zen loop: a quiet drone and a few soft bell tones. | Replace the file only with a loop you have the rights to use. Keep the same file name, or change the path in `src/audio.ts` (search for `ambient-loop.wav`). |
+| `public/audio/ambient-loop.wav` | An original 36-second Zen loop: sparse singing-bowl and temple-bell tones, with quiet space between them. | Replace the file only with a loop you have the rights to use. Keep the same file name, or change the path in `src/audio.ts` (search for `ambient-loop.wav`). |
 | `public/favicon.svg` | A simple cyan circle on a night background, used as the browser icon. | Replace it with your own icon if you want a different mark. |
 | `public/icons/apple-touch-icon.png` | The picture used if someone adds the site to an iPhone home screen. | Replace it with a 180×180 picture of your own. |
 
@@ -120,11 +120,11 @@ Titles and labels use Oxanium and Share Tech Mono, both freely licensed (SIL Ope
 
 ## Background sound
 
-The loop under the rite is an original Zen loop made for this app. It is a quiet drone with a few soft bell tones, sparse enough to sit under the chimes and the whoosh. It is synthesized in `scripts/make-placeholder-assets.py`. It is not a copied recording, and the screens do not give it a special name. The mute button silences it.
+The loop under the rite is original Zen music made for this app. You hear a mallet strike, then a singing bowl or a brighter temple bell that rings and thins out, then a stretch of quiet before the next one. The pitches are a calm pentatonic set (D, G, A, then a brighter C). There is no steady hum underneath. It is synthesized in `scripts/make-placeholder-assets.py`. It is not a copied recording, and the screens do not give it a special name. The mute button silences it. It stays under the chimes and the whoosh.
 
-The file is 18 seconds, 22,050 Hz, stereo, 16-bit. A short crossfade joins the end to the start so the loop does not click. The page plays that buffer on repeat. If the file cannot load, the page falls back to the same quiet drone generated live, still stopped by mute.
+The file is 36 seconds, 22,050 Hz, stereo, 16-bit. A short crossfade joins the end to the start so the loop does not click. The page plays that buffer on repeat. If the file cannot load, the page falls back to the same sparse bells generated live, still stopped by mute.
 
-To regenerate the drone and the home-screen icon:
+To regenerate the loop and the home-screen icon:
 
 ```bash
 python3 scripts/make-placeholder-assets.py
@@ -218,6 +218,6 @@ scripts/make-placeholder-assets.py
 - This is a website, so there is no Apple bundle id.
 - It targets current mobile browsers, including iPhone Safari 17 and newer.
 - Latin text uses the bundled Oxanium and Share Tech Mono faces. Chinese uses a font the device already has.
-- The ambient loop is an original Zen drone with soft bell tones. The home-screen icon is a generated mark.
+- The ambient loop is original Zen music: sparse bowls and one temple bell, with space between strikes. The home-screen icon is a generated mark.
 - A sixth card, "Their name," is included. The original brief called that optional.
 - "Let it go" is the accessible way to cast when a flick is not possible. The flick itself still has a minimum distance and speed.

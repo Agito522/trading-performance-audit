@@ -31,35 +31,32 @@ function startSynth(): void {
   const ctx = audioContext()
   if (!ctx || muted || usingSynth) return
   usingSynth = true
-  const master = ctx.createGain()
-  master.gain.value = 0.04
-  const filter = ctx.createBiquadFilter()
-  filter.type = 'lowpass'
-  filter.frequency.value = 640
-  const merger = ctx.createChannelMerger(2)
-  merger.connect(filter)
-  filter.connect(master)
-  master.connect(ctx.destination)
-  const nodes: OscillatorNode[] = []
-  const add = (freq: number, gainValue: number, channels: number[]) => {
+  let stopped = false
+  const ring = (frequency: number) => {
+    if (stopped || muted) return
+    const now = ctx.currentTime
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
     osc.type = 'sine'
-    osc.frequency.value = freq
-    gain.gain.value = gainValue
+    osc.frequency.value = frequency
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.exponentialRampToValueAtTime(0.03, now + 0.02)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.5)
     osc.connect(gain)
-    for (const channel of channels) gain.connect(merger, 0, channel)
-    osc.start()
-    nodes.push(osc)
+    gain.connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 4.8)
   }
-  add(110, 0.34, [0, 1])
-  add(165, 0.16, [0, 1])
-  add(220, 0.08, [0, 1])
+  const notes = [146.83, 196, 220, 261.63, 174.61]
+  let step = 0
+  ring(notes[0])
+  const timer = window.setInterval(() => {
+    step = (step + 1) % notes.length
+    ring(notes[step])
+  }, 7000)
   synthStop = () => {
-    nodes.forEach((osc) => {
-      try { osc.stop() } catch { /* already stopped */ }
-    })
-    master.disconnect()
+    stopped = true
+    window.clearInterval(timer)
   }
 }
 
@@ -94,7 +91,7 @@ async function beginAmbient(): Promise<void> {
     source.buffer = ambientBuffer
     source.loop = true
     const gain = ctx.createGain()
-    gain.gain.value = 0.16
+    gain.gain.value = 0.22
     source.connect(gain)
     gain.connect(ctx.destination)
     source.start()
