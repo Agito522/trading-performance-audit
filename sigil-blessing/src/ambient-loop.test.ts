@@ -26,7 +26,7 @@ function energy(data: Int16Array, channels: number, channel: number, sampleRate:
 }
 
 describe('original Zen loop', () => {
-  it('is a quiet stereo drone with bell tones that loops cleanly', () => {
+  it('is sparse pentatonic bells that loop cleanly, without a steady drone', () => {
     expect(wav.toString('ascii', 0, 4)).toBe('RIFF')
     expect(wav.toString('ascii', 8, 12)).toBe('WAVE')
     expect(wav.readUInt16LE(20)).toBe(1)
@@ -37,7 +37,7 @@ describe('original Zen loop', () => {
     expect(wav.toString('ascii', 36, 40)).toBe('data')
     const data = wav.subarray(44)
     const frames = data.length / 4
-    expect(frames / sampleRate).toBeCloseTo(18, 5)
+    expect(frames / sampleRate).toBeCloseTo(36, 5)
 
     const pcm = samples(data, 2)
     const left0 = pcm[0]
@@ -57,16 +57,32 @@ describe('original Zen loop', () => {
       peak = Math.max(peak, left, right)
       difference += Math.abs(pcm[i * 2] - pcm[i * 2 + 1])
     }
-    expect(peak / 32767).toBeGreaterThan(0.08)
-    expect(peak / 32767).toBeLessThan(0.45)
+    expect(peak / 32767).toBeGreaterThan(0.2)
+    expect(peak / 32767).toBeLessThan(0.5)
     expect(difference).toBeGreaterThan(100)
 
-    const drone = energy(pcm, 2, 0, sampleRate, 110)
-    const bell = energy(pcm, 2, 0, sampleRate, 220)
-    const noise = energy(pcm, 2, 0, sampleRate, 2000)
-    const rightDrone = energy(pcm, 2, 1, sampleRate, 110)
-    expect(drone).toBeGreaterThan(noise * 4)
-    expect(bell).toBeGreaterThan(noise * 2)
-    expect(rightDrone).toBeGreaterThan(noise * 4)
+    const bowl = energy(pcm, 2, 0, sampleRate, 220)
+    const lowBowl = energy(pcm, 2, 0, sampleRate, 146.832)
+    const hum = energy(pcm, 2, 0, sampleRate, 110)
+    const hiss = energy(pcm, 2, 0, sampleRate, 2000)
+    expect(bowl).toBeGreaterThan(hiss * 4)
+    expect(lowBowl).toBeGreaterThan(hiss * 4)
+    expect(bowl).toBeGreaterThan(hum * 3)
+    expect(lowBowl).toBeGreaterThan(hum * 3)
+
+    const window = Math.floor(sampleRate * 0.35)
+    let quiet = Number.POSITIVE_INFINITY
+    let loud = 0
+    for (let frame = 0; frame + window < frames; frame += window) {
+      let sum = 0
+      for (let i = 0; i < window; i++) {
+        const sample = pcm[(frame + i) * 2] / 32767
+        sum += sample * sample
+      }
+      const rms = Math.sqrt(sum / window)
+      quiet = Math.min(quiet, rms)
+      loud = Math.max(loud, rms)
+    }
+    expect(loud).toBeGreaterThan(quiet * 4)
   })
 })
