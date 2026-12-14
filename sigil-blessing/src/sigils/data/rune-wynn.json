@@ -1,0 +1,39 @@
+{
+  "id": "rune-wynn",
+  "order": 5,
+  "pack": "starter",
+  "name": {
+    "en": "Wynn",
+    "zh-Hant": "Wynn 喜樂"
+  },
+  "tradition": {
+    "en": "Anglo-Saxon rune",
+    "zh-Hant": "盎格魯-撒克遜符文"
+  },
+  "origin": {
+    "en": "Wynn (ᚹ) is an Anglo-Saxon rune whose name means joy. Drawn here as a stem and banner so it can be traced in one stroke. It is a wish for gladness. Runes with harsh meanings are not included.",
+    "zh-Hant": "Wynn（ᚹ）是盎格魯-撒克遜符文，其名意為喜樂。此處畫成主幹與旗形，以便一筆描完。它用來祝願歡喜。含義嚴厲的符文不在此列。"
+  },
+  "purpose": {
+    "en": "A wish of joy",
+    "zh-Hant": "一道祝願喜樂的印記"
+  },
+  "path": {
+    "closed": false,
+    "smoothing": 0,
+    "anchors": [
+      [0.4, 0.82],
+      [0.4, 0.2],
+      [0.4, 0.34],
+      [0.66, 0.4],
+      [0.7, 0.48],
+      [0.56, 0.56],
+      [0.4, 0.5],
+      [0.4, 0.62]
+    ]
+  },
+  "color": "#FFF6E8",
+  "glow": "#FF6B3D",
+  "sound": "bell",
+  "difficulty": 0.4
+}

@@ -1,0 +1,39 @@
+{
+  "id": "ogham-beannachtai",
+  "order": 3,
+  "pack": "starter",
+  "name": {
+    "en": "Beannachtaí",
+    "zh-Hant": "Beannachtaí 祝福"
+  },
+  "tradition": {
+    "en": "Irish Ogham",
+    "zh-Hant": "愛爾蘭歐甘"
+  },
+  "origin": {
+    "en": "Beannachtaí is Irish for blessings. This one-stroke stem is a gesture of goodwill, inspired by Ogham notch-writing, not a copy of an old manuscript.",
+    "zh-Hant": "Beannachtaí 在愛爾蘭語中是祝福。這一筆主幹受歐甘刻痕書寫啟發，用來表達善意，並非抄自古抄本。"
+  },
+  "purpose": {
+    "en": "A wish of blessing",
+    "zh-Hant": "一道送上祝福的心意"
+  },
+  "path": {
+    "closed": false,
+    "smoothing": 0.15,
+    "anchors": [
+      [0.5, 0.8],
+      [0.5, 0.64],
+      [0.74, 0.52],
+      [0.5, 0.58],
+      [0.5, 0.42],
+      [0.28, 0.3],
+      [0.5, 0.36],
+      [0.5, 0.2]
+    ]
+  },
+  "color": "#FFF4D2",
+  "glow": "#FFB020",
+  "sound": "chime",
+  "difficulty": 0.5
+}

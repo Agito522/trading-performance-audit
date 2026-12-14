@@ -1,0 +1,17 @@
+{
+  "name": "Sigil Blessing",
+  "short_name": "Sigil Blessing",
+  "display": "standalone",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
+  "lang": "en",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+sigil-blessing/node_modules/
+sigil-blessing/dist/
