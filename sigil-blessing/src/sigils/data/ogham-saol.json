@@ -1,0 +1,39 @@
+{
+  "id": "ogham-saol",
+  "order": 4,
+  "pack": "starter",
+  "name": {
+    "en": "Saol",
+    "zh-Hant": "Saol 生命"
+  },
+  "tradition": {
+    "en": "Irish Ogham",
+    "zh-Hant": "愛爾蘭歐甘"
+  },
+  "origin": {
+    "en": "Saol means life in Irish. This rising stem honors a person's days. It is a symbol of care, and it makes no claim about health.",
+    "zh-Hant": "Saol 在愛爾蘭語中是生命。這道上升的主幹用來敬重一個人的時日。它是關懷的象徵，並不對健康做任何承諾。"
+  },
+  "purpose": {
+    "en": "An honor to their days",
+    "zh-Hant": "一道敬重其時日的印記"
+  },
+  "path": {
+    "closed": false,
+    "smoothing": 0.35,
+    "anchors": [
+      [0.42, 0.8],
+      [0.42, 0.64],
+      [0.66, 0.64],
+      [0.66, 0.48],
+      [0.36, 0.48],
+      [0.36, 0.32],
+      [0.6, 0.32],
+      [0.5, 0.18]
+    ]
+  },
+  "color": "#E7FFF6",
+  "glow": "#5CFFB0",
+  "sound": "bell",
+  "difficulty": 0.55
+}

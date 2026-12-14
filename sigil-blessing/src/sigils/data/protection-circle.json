@@ -1,0 +1,39 @@
+{
+  "id": "protection-circle",
+  "order": 1,
+  "pack": "starter",
+  "name": {
+    "en": "Protection Circle",
+    "zh-Hant": "守護之圓"
+  },
+  "tradition": {
+    "en": "Wiccan",
+    "zh-Hant": "威卡"
+  },
+  "origin": {
+    "en": "In many Wiccan practices a casting circle is a boundary drawn to hold a rite in care. Here it is only a symbol of kindness around someone you love.",
+    "zh-Hant": "在許多威卡儀式裡，人們畫下一個圈，作為守護儀式的界線。在這裡，它只是環繞所愛之人的善意象徵。"
+  },
+  "purpose": {
+    "en": "A boundary held with care",
+    "zh-Hant": "一道以關懷守住的界線"
+  },
+  "path": {
+    "closed": true,
+    "smoothing": 1,
+    "anchors": [
+      [0.5, 0.24],
+      [0.68, 0.32],
+      [0.76, 0.5],
+      [0.68, 0.68],
+      [0.5, 0.76],
+      [0.32, 0.68],
+      [0.24, 0.5],
+      [0.32, 0.32]
+    ]
+  },
+  "color": "#E8FFF8",
+  "glow": "#39F0E0",
+  "sound": "bell",
+  "difficulty": 0.22
+}

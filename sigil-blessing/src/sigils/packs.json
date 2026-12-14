@@ -1,0 +1,24 @@
+[
+  {
+    "id": "starter",
+    "availability": "included",
+    "priceModel": "free",
+    "priceDisplay": {
+      "en": "Free",
+      "zh-Hant": "免費"
+    }
+  },
+  {
+    "id": "future-fu",
+    "availability": "future-purchase",
+    "priceModel": "one-time",
+    "priceDisplay": {
+      "en": "Not for sale yet",
+      "zh-Hant": "尚未發售"
+    },
+    "note": {
+      "en": "Reserved for a later one-time pack of symbols inspired by Taoist talisman art. Add symbols only after consultation, and present them as inspired by that art. No purchase code is included, and there is no subscription.",
+      "zh-Hant": "預留給日後一次性加購的套組，符號靈感來自道教符。加入任何符號前需先請教懂的人。此套組不是正統符。目前沒有購買程式，也沒有訂閱。"
+    }
+  }
+]

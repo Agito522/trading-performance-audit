@@ -1,0 +1,39 @@
+{
+  "id": "ogham-cosain",
+  "order": 2,
+  "pack": "starter",
+  "name": {
+    "en": "Cosain",
+    "zh-Hant": "Cosain 守護"
+  },
+  "tradition": {
+    "en": "Irish Ogham",
+    "zh-Hant": "愛爾蘭歐甘"
+  },
+  "origin": {
+    "en": "Ogham is an early Irish alphabet cut as a stem and notches. Cosain means protection. This is a one-stroke emblem inspired by that idea, not a historical inscription.",
+    "zh-Hant": "歐甘文是早期愛爾蘭字母，以主幹與刻痕寫成。Cosain 意為守護。此印是受此概念啟發的一筆簡式，並非歷史銘文。"
+  },
+  "purpose": {
+    "en": "A wish that they be kept safe",
+    "zh-Hant": "一道盼他們平安的心意"
+  },
+  "path": {
+    "closed": false,
+    "smoothing": 0,
+    "anchors": [
+      [0.5, 0.8],
+      [0.5, 0.62],
+      [0.72, 0.62],
+      [0.5, 0.62],
+      [0.5, 0.42],
+      [0.28, 0.42],
+      [0.5, 0.42],
+      [0.5, 0.22]
+    ]
+  },
+  "color": "#F4E8FF",
+  "glow": "#FF3EC8",
+  "sound": "chime",
+  "difficulty": 0.48
+}

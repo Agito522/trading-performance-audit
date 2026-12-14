@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Send a symbol of care. A symbol of care, not a medical treatment." />
+    <title>Sigil Blessing</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="skyline"></div>
+      <div class="rain rain-far"></div>
+      <div class="rain rain-near"></div>
+      <div class="wet"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="app">
+      <canvas id="motes" class="motes" aria-hidden="true"></canvas>
+      <header class="topbar">
+        <button id="back" class="icon-btn" type="button" hidden></button>
+        <p id="for-line" class="for-line" hidden></p>
+        <div class="top-spacer"></div>
+        <div class="top-actions">
+          <button id="lang" class="icon-btn lang-btn" type="button">繁</button>
+          <button id="mute" class="icon-btn" type="button" aria-pressed="false"></button>
+        </div>
+      </header>
+      <main id="screen" class="screen" data-screen="choose"></main>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </div>
+    <noscript>
+      <p>Sigil Blessing needs JavaScript for the drawing ritual. It still sends nothing to a server.</p>
+      <p>符印祝福需要 JavaScript 才能進行描繪儀式。它仍然不會把任何資料送到伺服器。</p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "sigil-blessing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "ambient": "python3 scripts/make-placeholder-assets.py"
+  },
+  "dependencies": {
+    "@fontsource/oxanium": "^5.3.1",
+    "@fontsource/share-tech-mono": "^5.3.1",
+    "mp4-muxer": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
